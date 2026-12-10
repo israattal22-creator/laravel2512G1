@@ -7,9 +7,12 @@ Route::get('/', function () {
 });
 
 Route::get('/about', function () {
-    return view('about');
+    return view('about',["name"=>"owais"]);
 });
 
 Route::get('/contact', function () {
     return view('contact');
+});
+Route::get('/webpage', function () {
+    return view('/webpage');
 });
