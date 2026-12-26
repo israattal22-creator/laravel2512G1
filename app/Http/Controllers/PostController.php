@@ -11,10 +11,10 @@ class PostController extends Controller
 
     function addPost(Request $request)
     {
-        DB::table('owais')->insert([
-            'postTitle' => $request->postTitle,
-            'postLikes' => $request->postLikes,
-            'postComments' => $request->postComments,
+        DB::table('post')->insert([
+            'title' => $request->postTitle,
+            'likes' => $request->postLikes,
+            'comments' => $request->postComments,
         ]);
 
         return response('Post added Successfully');
@@ -22,20 +22,20 @@ class PostController extends Controller
 
 
     function getPost(){
-        return DB::table('owais')->get();
+        return DB::table('post')->get();
     }
 
     function deletePost(int $id){
-        DB::table('owais')->where('id',$id)->delete();
+        DB::table('post')->where('id',$id)->delete();
         return response('Post deleted successfully!');
     }
 
     function updatePost(int $id, Request $request){
 
-        DB::table('owais')->where('id',$id)->update([
-            'postTitle' => $request->postTitle,
-            'postLikes' => $request->postLikes,
-            'postComments' => $request->postComments,
+        DB::table('post')->where('id',$id)->update([
+            'title' => $request->postTitle,
+            'likes' => $request->postLikes,
+            'comments' => $request->postComments,
         ]);
     return response('Post updated Successfully');
     }

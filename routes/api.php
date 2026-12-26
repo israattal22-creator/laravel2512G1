@@ -1,36 +1,14 @@
 <?php
 
-namespace App\Http\Controllers;
-
+use App\Http\Controllers\PostController;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Route;
 
-class PostController extends Controller
-{
-    function addPost(Request $request){
-    DB::table('Talha')->insert([
-        'postTitle' => $request-> postTitle,
-        'postLikes' => $request-> postLikes,
-        'postComments' => $request-> postComments,
-    ]);
-    return response('Post added Successfully');
-}
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
 
-function getPost(){
-    return DB::table('Talha')->get();
-}
-
-function deletePost(int $id){
-    DB::table('Talha')->where('id', $id)-> delete();
-    return response('Post deleted Successfully');
-}
-
-function updatePost(int $id, Request $request){
-    DB::table('Talha')->where('id', $id)-> update([
-        'postTitle' => $request-> postTitle,
-        'postLikes' => $request-> postLikes,
-        'postComments' => $request-> postComments,
-    ]);
-    return response('Post updated Successfully');
-}
-}
+Route::get('/getpost', [PostController::class,'getPost']);
+Route::post('/addPost', [PostController::class,'addPost']);
+Route::delete('/deletePost/{id}',[PostController::class,'deletePost']);
+Route::put('/updatePost/{id}',[PostController::class,'updatePost']);
